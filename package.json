@@ -19,13 +19,13 @@
 		}
 	},
 	"scripts": {
-		"build": "tsc -p tsconfig.build.json",
-		"check": "tsc -p tsconfig.build.json --noEmit && tsc -p tsconfig.test.json",
+		"build": "bun build ./src/codegen.ts ./src/index.ts ./src/schema-client.ts ./src/sync-stream.ts ./src/typed-sync-stream.ts ./src/types.ts --no-bundle --target node --dts --outdir dist",
+		"check": "bun check --no-script && bun check --no-script -p tsconfig.test.json",
 		"test": "bun test",
-		"fmt": "biome format .",
-		"fmt:fix": "biome format --write .",
-		"lint": "oxlint .",
-		"lint:fix": "oxlint --fix .",
+		"fmt": "bun fmt --no-script --check",
+		"fmt:fix": "bun fmt --no-script",
+		"lint": "bun lint --no-script --max-warnings=0",
+		"lint:fix": "bun lint --no-script --fix",
 		"prepublishOnly": "bun run check && bun run build"
 	},
 	"publishConfig": {
@@ -46,10 +46,7 @@
 		"node": ">=22"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.10",
 		"@types/bun": "latest",
-		"@types/node": "26.6.12",
-		"oxlint": "1.97.0",
-		"typescript": "7.0.2"
+		"@types/node": "26.6.12"
 	}
 }

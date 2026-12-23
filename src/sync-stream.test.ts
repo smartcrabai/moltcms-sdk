@@ -180,8 +180,7 @@ test("autoClose false reconnects after each completed cycle until the caller clo
 		connection.send(complete(`cursor-${connection.ordinal}`));
 		connection.close();
 	});
-	let stream: SyncStream;
-	stream = open(
+	const stream: SyncStream = open(
 		url,
 		{
 			onChange: () => {},

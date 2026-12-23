@@ -162,16 +162,16 @@ test("generated schema module typechecks against its generic version index", asy
 		}),
 	);
 	try {
-		const tsc = Bun.spawn(
-			[join(process.cwd(), "node_modules/.bin/tsc"), "-p", configPath],
+		const check = Bun.spawn(
+			[process.execPath, "check", "--no-script", "-p", configPath],
 			{ stdout: "pipe", stderr: "pipe" },
 		);
 		const [stdout, stderr, exitCode] = await Promise.all([
-			new Response(tsc.stdout).text(),
-			new Response(tsc.stderr).text(),
-			tsc.exited,
+			new Response(check.stdout).text(),
+			new Response(check.stderr).text(),
+			check.exited,
 		]);
-		expect(`${stdout}${stderr}`.trim()).toBe("");
+		expect(`${stdout}${stderr}`).toContain("No type errors");
 		expect(exitCode).toBe(0);
 	} finally {
 		await rm(projectDir, { recursive: true, force: true });

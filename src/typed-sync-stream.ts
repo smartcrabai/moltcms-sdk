@@ -51,9 +51,7 @@ type TypedContentDeleted<S extends SchemaTypeMap> = Omit<
 
 /** A sync item narrowed to the content types and schema versions generated for `S`. */
 export type TypedDeliveryItem<S extends SchemaTypeMap> =
-	| TypedContentChange<S>
-	| TypedContentDeleted<S>
-	| SchemaChanged;
+	TypedContentChange<S> | TypedContentDeleted<S> | SchemaChanged;
 
 export interface TypedSyncStreamHandlers<S extends SchemaTypeMap> {
 	/** A validated item whose content data has the exact generated schema type. */
@@ -63,8 +61,9 @@ export interface TypedSyncStreamHandlers<S extends SchemaTypeMap> {
 	onTransportError?: (error: unknown) => void | Promise<void>;
 }
 
-export interface TypedSyncStreamOptions<S extends SchemaTypeMap>
-	extends SyncStreamOptions {
+export interface TypedSyncStreamOptions<
+	S extends SchemaTypeMap,
+> extends SyncStreamOptions {
 	/** Versions emitted by the generated schema module. Unknown versions are rejected. */
 	schemaVersions: SchemaVersionIndex<S>;
 }
